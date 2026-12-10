@@ -24,6 +24,30 @@
           "value": "该猜想给出从第 6 项起所有指数生成系数的模 6 余数，由一个固定的六项模式循环确定。"
         }
       },
+      "review": {
+        "boundary_cases": "The degree-zero term of W is zero and the k = 0 EGF summand is one. At n = 6 the list index is zero and gives residue one. All indices below six are outside the claim.",
+        "correspondence": {
+          "conclusion": "For each eligible index an integer casts to the rational coefficient and its nonnegative remainder modulo six is the zero-based entry (n−6) mod 6 of the published block.",
+          "correspondence": "The frozen definitions encode the literal W expansion and the base-two coefficient. The universal implication and integer conjunction in wishpool_target_prop translate the positive conjecture.",
+          "definitions": "The positive-degree Lambert W coefficient is (-j)^(j−1)/j! over the rationals with constant coefficient zero. The base-two EGF coefficient is degree extraction times the index factorial.",
+          "hypotheses": "The sequence is indexed by natural numbers beginning at zero. In the assertion the only guard is 6 ≤ n. Formal coefficient extraction adds no analytic hypothesis.",
+          "reviewer": "site-review-MfgJhRdcgYhRxLLTnzNIvmlgGz-x8dH6NLmp-42eQwQ",
+          "scope": "This is only the A386655 base-two congruence. The separate bases three, four and five in A386656–A386658 have different coefficients and residue blocks.",
+          "source_statement": "OEIS A386655 COMMENTS gives the conjecture from index six, while NAME and FORMULA (1) specify the EGF. EXAMPLE fixes the Lambert W expansion at zero."
+        },
+        "dependencies": "The target uses Mathlib formal power series, finite sums and integer remainder. The finite range follows from zero constant term. The upstream proof is imported only in the solution.",
+        "domains": "Power series and coefficients are rational. Degrees, summation indices and list indices are natural numbers. The remainder is taken on the integer witness and compared in the integers.",
+        "evidence": {
+          "audit_sha256": "2e941b9f67d92dfea8ed65fd78534becab0ecab96a143f2bad9f355caea6ed3a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aba9af6813f4b0004b6856ca4691594c8b17f6930146b84d213bcfebf9efa015"
+        },
+        "nonvacuity": "The guard is realized at n = 6 and at every larger natural number. Rational coefficients are defined before the claim, so being represented by an integer is a conclusion rather than a premise.",
+        "preparer": "site-publication-97cd518299b76ac8d6521b9fc77100449c1a0dce",
+        "reviewer": "site-review-MfgJhRdcgYhRxLLTnzNIvmlgGz-x8dH6NLmp-42eQwQ",
+        "source_sha256": "f6e2331ee6963ba14518590eb6aa35bd501a101af1905d519cbf1cded2667cc0",
+        "target_digest": "9dc83441eb399c2b1de932fedb3fc29737dc9e4d8355985aff51ed6c50e7cf54"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "97cd518299b76ac8d6521b9fc77100449c1a0dce",
         "sha256": "f6e2331ee6963ba14518590eb6aa35bd501a101af1905d519cbf1cded2667cc0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9dc83441eb399c2b1de932fedb3fc29737dc9e4d8355985aff51ed6c50e7cf54"
     }
   }
