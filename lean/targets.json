@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-115013-E1A8-HannaA386655LambertWModSix",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $W(x)$ be the formal Lambert W series at $x=0$, and define the coefficients $a(n)$ of OEIS A386655 by\n\n$$\nW(x)=\\sum_{j\\ge 1}\\frac{(-j)^{j-1}}{j!}x^j,\\qquad\n\\sum_{n\\ge 0}a(n)\\frac{x^n}{n!}\n=\\sum_{k\\ge 0}\\frac{(2^k x+W(x))^k}{k!}.\n$$\n\nShow that for every natural number $n\\ge 6$, the coefficient $a(n)$ is an integer with least nonnegative residue\n$$\na(n)\\bmod 6=r_{(n-6)\\bmod 6},\\qquad (r_0,r_1,r_2,r_3,r_4,r_5)=(1,0,3,0,3,2).\n$$",
+          "title": "Hanna’s Lambert W coefficient congruence modulo 6 (OEIS A386655)",
+          "value": "The conjecture specifies the residue of every exponential generating coefficient from index six using one fixed block of six entries."
+        },
+        "zh": {
+          "statement": "设 $W(x)$ 为 Lambert W 函数在 $x=0$ 处的形式幂级数。如下定义 OEIS A386655 的系数 $a(n)$。\n\n$$\nW(x)=\\sum_{j\\ge 1}\\frac{(-j)^{j-1}}{j!}x^j,\\qquad\n\\sum_{n\\ge 0}a(n)\\frac{x^n}{n!}\n=\\sum_{k\\ge 0}\\frac{(2^k x+W(x))^k}{k!}.\n$$\n\n证明对每个满足 $n\\ge 6$ 的自然数 $n$，系数 $a(n)$ 都是整数，其模 $6$ 的最小非负余数满足\n$$\na(n)\\bmod 6=r_{(n-6)\\bmod 6},\\qquad (r_0,r_1,r_2,r_3,r_4,r_5)=(1,0,3,0,3,2).\n$$",
+          "title": "Hanna 的 Lambert W 系数模 6 同余猜想（OEIS A386655）",
+          "value": "该猜想给出从第 6 项起所有指数生成系数的模 6 余数，由一个固定的六项模式循环确定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A386655, COMMENTS (%C), first sentence, “Conjecture: for n >= 6, a(n) (mod 6) equals [1, 0, 3, 0, 3, 2] repeating.” The exponential generating function is in NAME (%N) and FORMULA (%F), item (1). The expansion of Lambert W is in EXAMPLE (%e).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the residue pattern in OEIS A386655. TrureTuring’s fixed declaration D5.S3.Combinatorics.HannaLambertW.OeisA386655LambertWEgfModSix.result proves both integrality and the listed residue for each natural index at least six.",
+        "revision": "97cd518299b76ac8d6521b9fc77100449c1a0dce",
+        "sha256": "f6e2331ee6963ba14518590eb6aa35bd501a101af1905d519cbf1cded2667cc0"
+      },
+      "state": "preparing",
+      "target_digest": "9dc83441eb399c2b1de932fedb3fc29737dc9e4d8355985aff51ed6c50e7cf54"
+    }
+  }
 }
