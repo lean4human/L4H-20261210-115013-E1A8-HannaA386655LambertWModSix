@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is handled separately by returning zero. At degree one the exponent is zero and the coefficient is one.",
+      "clause": "formal-lambert-w",
+      "conclusion": "The coefficient prescription realizes the displayed W series, including the alternating signs and factorial normalization in OEIS EXAMPLE.",
+      "definitions": "The rational power uses the negative of the degree, with exponent one less than the degree and its factorial as denominator.",
+      "dependencies": "PowerSeries.mk takes the rational coefficient function. For positive natural degrees the factorial is nonzero in the rationals.",
+      "hypotheses": "The formal expansion at zero fixes this series over the rationals without assuming any analytic convergence.",
+      "nonvacuity": "The formula supplies an actual coefficient at each degree. For example, degree one has coefficient one, so the series is nonzero.",
+      "quantifiers": "The series sum ranges over all positive natural degrees, and the constructor defines every natural degree.",
+      "scope_and_credit": "Hanna’s A386655 EXAMPLE records this expansion. Its use here fixes the series for the base-two congruence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The k = 0 summand is one. In degree zero the finite range includes exactly this term, so a(0) is one.",
+      "clause": "base-two-egf",
+      "conclusion": "The summand uses the entire parenthesized series to the kth power and divides by k factorial. Multiplying by the degree factorial recovers a(n).",
+      "definitions": "The variable X corresponds to x and C embeds the rational scalar as a constant series. The public coefficient specializes q to two.",
+      "dependencies": "The degree coefficient is additive, and scalar division by k factorial is defined since the factorial is nonzero in the rationals.",
+      "hypotheses": "All series operations take place over the rationals. The coefficient definition assumes neither integrality nor the predicted modular pattern.",
+      "nonvacuity": "The finite formula supplies a value for every degree, including degree zero. The residue statement only starts at degree six.",
+      "quantifiers": "The equation specifies the coefficient at every natural degree. The displayed k is the summation variable n inside the Lean definition.",
+      "scope_and_credit": "OEIS NAME and FORMULA (1) give this exact base-two EGF. Other OEIS entries with different bases have their own targets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes k = m, whose term may contribute. At m = 0 the sole retained summand is k = 0 and contributes one.",
+      "clause": "formal-domain-and-cutoff",
+      "conclusion": "Replacing the infinite coefficient sum by Finset.range (m + 1) is exact because terms with k greater than m have coefficient zero at degree m.",
+      "definitions": "The positive-degree series and the multiple of X both have zero constant coefficient. The kth power then has no degrees below k.",
+      "dependencies": "The degree bound follows from the coefficient rule for products of formal power series. No closed form or modular identity is needed.",
+      "hypotheses": "The rational formal-series setting and W(0) = 0 follow from the displayed definitions. No numerical convergence is required.",
+      "nonvacuity": "Finite truncation leaves the term of index zero in every range and defines the coefficient even at degree zero.",
+      "quantifiers": "For each natural coefficient degree m the contributing summation indices are confined to the natural interval from zero through m.",
+      "scope_and_credit": "OEIS OFFSET starts at zero, while FORMULA (1) and EXAMPLE justify the formal coefficient reading used in the frozen assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index six is included. Indices zero through five still have defined coefficients but are outside this conjecture.",
+      "clause": "natural-index-guard",
+      "conclusion": "The implication leads into one integer existence assertion for the selected coefficient and its required residue.",
+      "definitions": "The index n is the degree of the base-two exponential coefficient defined starting from degree zero.",
+      "dependencies": "The guard uses the usual natural-number order. No periodicity or coefficient property is needed to establish admissible indices.",
+      "hypotheses": "The hypothesis is exactly the non-strict lower bound 6 ≤ n. The target does not posit any condition on divisibility or on the coefficient.",
+      "nonvacuity": "The natural number six realizes the guard. Every natural number obtained by adding to six also realizes it.",
+      "quantifiers": "The target universally quantifies over natural n, then requires the conclusion for each n satisfying 6 ≤ n.",
+      "scope_and_credit": "The lower threshold comes from the first COMMENTS sentence in A386655. The archive's possible extension to index three is outside this claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 6 both integrality and the residue are required. No representative is required by the target at indices below six.",
+      "clause": "integer-witness",
+      "conclusion": "The cast equality asserts that the actual rational coefficient is integral, and the same witness is used in the residue conjunct.",
+      "definitions": "The coefficient is defined in the rationals. Casting the integer witness to the rationals allows exact comparison to that coefficient.",
+      "dependencies": "The equality uses the canonical integer cast into the rational field and does not round or otherwise approximate the EGF coefficient.",
+      "hypotheses": "The witness is required under the index guard alone. The statement does not assume beforehand that the formal coefficient is integral.",
+      "nonvacuity": "Because the integer-to-rational map is injective, the equality pins down the witness and excludes selecting a convenient unrelated representative.",
+      "quantifiers": "For each eligible natural n there must be an integer witness z, which may depend on that n.",
+      "scope_and_credit": "The OEIS congruence is about an integer sequence. The explicit witness records the integral interpretation already used by the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 6 the index is zero and the residue is one. At n = 11 the index is five and at n = 12 it returns to zero.",
+      "clause": "least-residue-and-block",
+      "conclusion": "The final equality uses the published ordered block 1, 0, 3, 0, 3, 2, with the first entry at n = 6.",
+      "definitions": "The remainder on z is the nonnegative integer remainder for positive divisor six. The subscripts give a zero-based list of six integer entries.",
+      "dependencies": "Natural remainder bounds put the index below six. Integer remainder by positive six gives a value in the interval from zero through five.",
+      "hypotheses": "Under 6 ≤ n the natural subtraction n − 6 is the intended offset. The index modulo six is always within the list.",
+      "nonvacuity": "The bound on the list index means the default zero in getD is never selected outside the list, and the remainder is tied to the same cast witness.",
+      "quantifiers": "For each natural n at least six, the witness for that coefficient must meet the one equality of integer remainders.",
+      "scope_and_credit": "This is the positive residue pattern in Hanna’s A386655 COMMENTS. The pinned TrureTuring result proves that same direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aba9af6813f4b0004b6856ca4691594c8b17f6930146b84d213bcfebf9efa015",
+  "repository": "lean4human/L4H-20261210-115013-E1A8-HannaA386655LambertWModSix",
+  "reviewer_operation": "site-review-MfgJhRdcgYhRxLLTnzNIvmlgGz-x8dH6NLmp-42eQwQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses account for every mathematical part of the frozen statement and assumptions by checking the original OEIS COMMENTS conjecture, the defining exponential generating series in FORMULA (1), the zero offset and the Lambert W expansion in EXAMPLE. The target retains the rational formal setting, zero-based coefficient indexing, natural index guard, integer witness, and exact six-entry residue block. The source's alternative identities and its cross-referenced sequences supply context and are outside this congruence conjecture.",
+  "source_digest": "f6e2331ee6963ba14518590eb6aa35bd501a101af1905d519cbf1cded2667cc0",
+  "target_id": "proposition"
+}

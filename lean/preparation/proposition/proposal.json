@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "W(x)=\\sum_{j\\ge 1}\\frac{(-j)^{j-1}}{j!}x^j,\\qquad",
+      "id": "formal-lambert-w",
+      "lean_fragment": "noncomputable def a386655LambertW : ℚ⟦X⟧ :=\n  mk fun m => if m = 0 then 0 else ((-(m : ℚ)) ^ (m - 1)) / (m.factorial : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{n\\ge 0}a(n)\\frac{x^n}{n!}\n=\\sum_{k\\ge 0}\\frac{(2^k x+W(x))^k}{k!}.",
+      "id": "base-two-egf",
+      "lean_fragment": "noncomputable def a386655Egf (q m : ℕ) : ℚ :=\n  (m.factorial : ℚ) * ∑ n ∈ Finset.range (m + 1),\n    coeff m ((C ((q : ℚ) ^ n) * X + a386655LambertW) ^ n) / (n.factorial : ℚ)\n\nnoncomputable def a386655Coefficient (m : ℕ) : ℚ := a386655Egf 2 m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work in $\\mathbb{Q}[[x]]$ and index the sequence from $n=0$. In particular, $a(n)$ is $n!$ times the coefficient of $x^n$ on the right. Since $W(0)=0$, only the summands with $0\\le k\\le n$ contribute.",
+      "id": "formal-domain-and-cutoff",
+      "lean_fragment": "noncomputable def a386655LambertW : ℚ⟦X⟧ :=\n  mk fun m => if m = 0 then 0 else ((-(m : ℚ)) ^ (m - 1)) / (m.factorial : ℚ)\n\nnoncomputable def a386655Egf (q m : ℕ) : ℚ :=\n  (m.factorial : ℚ) * ∑ n ∈ Finset.range (m + 1),\n    coeff m ((C ((q : ℚ) ^ n) * X + a386655LambertW) ^ n) / (n.factorial : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every natural number $n\\ge 6$, the coefficient $a(n)$ is an integer with least nonnegative residue",
+      "id": "natural-index-guard",
+      "lean_fragment": "∀ n : ℕ, 6 ≤ n → ∃ z : ℤ,\n    (z : ℚ) = a386655Coefficient n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the coefficient $a(n)$ is an integer with least nonnegative residue",
+      "id": "integer-witness",
+      "lean_fragment": "∃ z : ℤ,\n    (z : ℚ) = a386655Coefficient n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)\\bmod 6=r_{(n-6)\\bmod 6},\\qquad (r_0,r_1,r_2,r_3,r_4,r_5)=(1,0,3,0,3,2).",
+      "id": "least-residue-and-block",
+      "lean_fragment": "z % 6 = ([1, 0, 3, 0, 3, 2] : List ℤ).getD ((n - 6) % 6) 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-97cd518299b76ac8d6521b9fc77100449c1a0dce",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the rational formal series literally, defines the base-two exponential coefficients, and asks for an integer representative and the prescribed remainder at each natural index from six.",
+      "credit": "Paul D. Hanna stated the conjecture in OEIS A386655. The fixed TrureTuring declaration OeisA386655LambertWEgfModSix.result proves the positive claim, and the Lean4Human submission cites that proof.",
+      "motivation": "Hanna’s 2025 OEIS entry asks whether a fixed six-term block controls the residues of every coefficient of a Lambert W exponential generating function from index six onward.",
+      "statement": "Let $W(x)$ be the formal Lambert W series at $x=0$, and define the coefficients $a(n)$ of OEIS A386655 by\n\n$$\nW(x)=\\sum_{j\\ge 1}\\frac{(-j)^{j-1}}{j!}x^j,\\qquad\n\\sum_{n\\ge 0}a(n)\\frac{x^n}{n!}\n=\\sum_{k\\ge 0}\\frac{(2^k x+W(x))^k}{k!}.\n$$\n\nShow that for every natural number $n\\ge 6$, the coefficient $a(n)$ is an integer with least nonnegative residue\n$$\na(n)\\bmod 6=r_{(n-6)\\bmod 6},\\qquad (r_0,r_1,r_2,r_3,r_4,r_5)=(1,0,3,0,3,2).\n$$",
+      "title": "Hanna’s Lambert W coefficient congruence modulo 6 (OEIS A386655)"
+    },
+    "zh": {
+      "contribution": "Lean 用有理形式幂级数明确定义底数为 2 的指数生成系数，并对每个不小于 6 的自然数下标要求同时给出整数代表及其指定余数。",
+      "credit": "原猜想见保罗·D·汉纳的 OEIS A386655 条目。固定版本的 TrureTuring 声明 OeisA386655LambertWEgfModSix.result 证明同一正向命题，本站解答拟引用该证明。",
+      "motivation": "保罗·D·汉纳在 OEIS A386655 中提出猜想，询问这个含 Lambert W 的指数生成函数的系数从下标 6 起是否遵循固定的六项模 6 余数模式。",
+      "statement": "设 $W(x)$ 为 Lambert W 函数在 $x=0$ 处的形式幂级数。如下定义 OEIS A386655 的系数 $a(n)$。\n\n$$\nW(x)=\\sum_{j\\ge 1}\\frac{(-j)^{j-1}}{j!}x^j,\\qquad\n\\sum_{n\\ge 0}a(n)\\frac{x^n}{n!}\n=\\sum_{k\\ge 0}\\frac{(2^k x+W(x))^k}{k!}.\n$$\n\n证明对每个满足 $n\\ge 6$ 的自然数 $n$，系数 $a(n)$ 都是整数，其模 $6$ 的最小非负余数满足\n$$\na(n)\\bmod 6=r_{(n-6)\\bmod 6},\\qquad (r_0,r_1,r_2,r_3,r_4,r_5)=(1,0,3,0,3,2).\n$$",
+      "title": "Hanna 的 Lambert W 系数模 6 同余猜想（OEIS A386655）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-115013-E1A8-HannaA386655LambertWModSix",
+  "review_scope": {
+    "boundary_cases": "The degree-zero term of W is zero and the k = 0 EGF summand is one. At n = 6 the list index is zero and gives residue one. All indices below six are outside the claim.",
+    "correspondence": {
+      "conclusion": "For each eligible index an integer casts to the rational coefficient and its nonnegative remainder modulo six is the zero-based entry (n−6) mod 6 of the published block.",
+      "correspondence": "The frozen definitions encode the literal W expansion and the base-two coefficient. The universal implication and integer conjunction in wishpool_target_prop translate the positive conjecture.",
+      "definitions": "The positive-degree Lambert W coefficient is (-j)^(j−1)/j! over the rationals with constant coefficient zero. The base-two EGF coefficient is degree extraction times the index factorial.",
+      "hypotheses": "The sequence is indexed by natural numbers beginning at zero. In the assertion the only guard is 6 ≤ n. Formal coefficient extraction adds no analytic hypothesis.",
+      "reviewer": "site-review-MfgJhRdcgYhRxLLTnzNIvmlgGz-x8dH6NLmp-42eQwQ",
+      "scope": "This is only the A386655 base-two congruence. The separate bases three, four and five in A386656–A386658 have different coefficients and residue blocks.",
+      "source_statement": "OEIS A386655 COMMENTS gives the conjecture from index six, while NAME and FORMULA (1) specify the EGF. EXAMPLE fixes the Lambert W expansion at zero."
+    },
+    "dependencies": "The target uses Mathlib formal power series, finite sums and integer remainder. The finite range follows from zero constant term. The upstream proof is imported only in the solution.",
+    "domains": "Power series and coefficients are rational. Degrees, summation indices and list indices are natural numbers. The remainder is taken on the integer witness and compared in the integers.",
+    "nonvacuity": "The guard is realized at n = 6 and at every larger natural number. Rational coefficients are defined before the claim, so being represented by an integer is a conclusion rather than a premise.",
+    "preparer": "site-publication-97cd518299b76ac8d6521b9fc77100449c1a0dce",
+    "reviewer": "site-review-MfgJhRdcgYhRxLLTnzNIvmlgGz-x8dH6NLmp-42eQwQ",
+    "source_sha256": "f6e2331ee6963ba14518590eb6aa35bd501a101af1905d519cbf1cded2667cc0",
+    "target_digest": "9dc83441eb399c2b1de932fedb3fc29737dc9e4d8355985aff51ed6c50e7cf54"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A386655, COMMENTS (%C), first sentence, “Conjecture: for n >= 6, a(n) (mod 6) equals [1, 0, 3, 0, 3, 2] repeating.” The exponential generating function is in NAME (%N) and FORMULA (%F), item (1). The expansion of Lambert W is in EXAMPLE (%e).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the residue pattern in OEIS A386655. TrureTuring’s fixed declaration D5.S3.Combinatorics.HannaLambertW.OeisA386655LambertWEgfModSix.result proves both integrality and the listed residue for each natural index at least six.",
+    "revision": "97cd518299b76ac8d6521b9fc77100449c1a0dce",
+    "sha256": "f6e2331ee6963ba14518590eb6aa35bd501a101af1905d519cbf1cded2667cc0"
+  },
+  "source_digest": "f6e2331ee6963ba14518590eb6aa35bd501a101af1905d519cbf1cded2667cc0",
+  "sources": {
+    "README.md": {
+      "sha256": "f6e2331ee6963ba14518590eb6aa35bd501a101af1905d519cbf1cded2667cc0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\nopen scoped BigOperators\n\nnoncomputable def a386655LambertW : ℚ⟦X⟧ :=\n  mk fun m => if m = 0 then 0 else ((-(m : ℚ)) ^ (m - 1)) / (m.factorial : ℚ)\n\nnoncomputable def a386655Egf (q m : ℕ) : ℚ :=\n  (m.factorial : ℚ) * ∑ n ∈ Finset.range (m + 1),\n    coeff m ((C ((q : ℚ) ^ n) * X + a386655LambertW) ^ n) / (n.factorial : ℚ)\n\nnoncomputable def a386655Coefficient (m : ℕ) : ℚ := a386655Egf 2 m\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 6 ≤ n → ∃ z : ℤ,\n    (z : ℚ) = a386655Coefficient n ∧\n      z % 6 = ([1, 0, 3, 0, 3, 2] : List ℤ).getD ((n - 6) % 6) 0\n",
+    "state": "preparing",
+    "target_digest": "9dc83441eb399c2b1de932fedb3fc29737dc9e4d8355985aff51ed6c50e7cf54"
+  },
+  "target_id": "proposition"
+}
